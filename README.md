@@ -25,26 +25,26 @@ uv sync
 
 Run the script manually:
 ```bash
-python porkbun_ddns.py
+python ddns.py
 ```
 
 ### Running with systemd timer
 
-Create `/etc/systemd/system/porkbun-ddns.service`:
+Create `/etc/systemd/system/ddns.service`:
 ```ini
 [Unit]
-Description=Porkbun DDNS Updater
+Description=DDNS Updater
 
 [Service]
 Type=oneshot
-WorkingDirectory=/path/to/porkbun_ddns
-ExecStart=/usr/bin/uv run porkbun_ddns.py
+WorkingDirectory=/path/to/ddns_tools
+ExecStart=/path/to/ddns_tools/.venv/bin/python ddns.py
 ```
 
-Create `/etc/systemd/system/porkbun-ddns.timer`:
+Create `/etc/systemd/system/ddns.timer`:
 ```ini
 [Unit]
-Description=Run Porkbun DDNS every 5 minutes
+Description=Run DDNS Updater every 5 minutes
 
 [Timer]
 OnBootSec=1min
@@ -56,6 +56,6 @@ WantedBy=timers.target
 
 Enable and start:
 ```bash
-sudo systemctl enable porkbun-ddns.timer
-sudo systemctl start porkbun-ddns.timer
+sudo systemctl enable ddns.timer
+sudo systemctl start ddns.timer
 ```
