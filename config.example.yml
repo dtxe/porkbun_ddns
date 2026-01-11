@@ -1,0 +1,5 @@
+porkbun_apikey:
+  key: pk1_your_api_key_here
+  secret: sk1_your_api_secret_here
+
+domain: subdomain.yourdomain.com
