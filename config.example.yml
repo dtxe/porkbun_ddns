@@ -1,5 +1,15 @@
-porkbun_apikey:
-  key: pk1_your_api_key_here
-  secret: sk1_your_api_secret_here
-
-domain: subdomain.yourdomain.com
+entries:
+  - provider: porkbun
+    api_key: pk1_your_api_key_here
+    api_secret: sk1_your_api_secret_here
+    domain: subdomain1.yourdomain.com
+  
+  - provider: porkbun
+    api_key: pk1_your_api_key_here
+    api_secret: sk1_your_api_secret_here
+    domain: subdomain2.yourdomain.com
+  
+  - provider: cloudflare
+    api_token: your_cloudflare_api_token_here
+    zone_id: your_zone_id_here
+    domain: subdomain.example.com

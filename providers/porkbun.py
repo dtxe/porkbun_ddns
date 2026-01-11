@@ -73,19 +73,10 @@ class Porkbun():
             return None
 
 
-if __name__ == '__main__':
-    # Load config
-    with open(os.path.join(os.path.dirname(__file__), 'config.yml'), 'r') as f:
-        k = yaml.safe_load(f)
-
-    porkbun = Porkbun(k['porkbun_apikey']['key'],
-                      k['porkbun_apikey']['secret'])
+def update(api_key: str, api_secret: str, domain: str) -> dict:
+    """Update DNS record for a domain using Porkbun API."""
+    porkbun = Porkbun(api_key, api_secret)
     current_ip = porkbun.getMyIP()
-    res = porkbun.updateDNS(k['domain'], current_ip)
-    if res is None:
-        pass
-    elif res['status'] != 'SUCCESS':
-        logging.error(res)
-    else:
-        logging.info(res)
+    res = porkbun.updateDNS(domain, current_ip)
+    return res
 
